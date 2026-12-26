@@ -299,7 +299,7 @@ export function ChartContainer({ paneId }: { paneId: string }) {
       c2d.fillStyle = theme === "dark" ? "#1e222d" : "#f1f5f9"; c2d.fillRect(0, 0, out.width, headerH);
       c2d.fillStyle = theme === "dark" ? "#e2e8f0" : "#0f172a"; c2d.font = "bold 14px -apple-system, BlinkMacSystemFont, sans-serif";
       c2d.fillText(`OpenTradeView · ${symbol} (${interval})  Last ${bars.length > 0 ? formatPrice(bars[bars.length - 1].close) : "--"}`, 14, 24);
-      c2d.fillStyle = "#64748b"; c2d.font = "12px ui-monospace, SFMono-Regular, monospace"; c2d.fillText(new Date().toLocaleString("zh-CN"), Math.max(16, out.width - 185), 23);
+      c2d.fillStyle = "#64748b"; c2d.font = "12px ui-monospace, SFMono-Regular, monospace"; c2d.fillText(new Date().toLocaleString("en-US"), Math.max(16, out.width - 185), 23);
       c2d.drawImage(raw, 0, headerH);
       const fname = `openview_${symbol}_${interval}_${Date.now()}.png`;
       if (screenshotRequest.mode === "copy" && navigator.clipboard && typeof ClipboardItem !== "undefined") {

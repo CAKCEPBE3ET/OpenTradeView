@@ -19,16 +19,16 @@ export function formatUnixTime(tsSec: number, timezone: TimezoneMode, withDate =
         second: "2-digit",
         hourCycle: "h23",
       };
-  return new Intl.DateTimeFormat("zh-CN", opts).format(date);
+  return new Intl.DateTimeFormat("en-US", opts).format(date);
 }
 
 export function formatAxisTickMark(tsSec: number, timezone: TimezoneMode, tickMarkType: number): string {
   const date = new Date(tsSec * 1000);
   const tz = timezone === "local" ? undefined : timezone;
-  if (tickMarkType === 0) return new Intl.DateTimeFormat("zh-CN", { timeZone: tz, year: "numeric" }).format(date);
-  if (tickMarkType === 1) return new Intl.DateTimeFormat("zh-CN", { timeZone: tz, year: "2-digit", month: "2-digit" }).format(date);
-  if (tickMarkType === 2) return new Intl.DateTimeFormat("zh-CN", { timeZone: tz, month: "2-digit", day: "2-digit" }).format(date);
-  return new Intl.DateTimeFormat("zh-CN", {
+  if (tickMarkType === 0) return new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric" }).format(date);
+  if (tickMarkType === 1) return new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "2-digit", month: "2-digit" }).format(date);
+  if (tickMarkType === 2) return new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "2-digit", day: "2-digit" }).format(date);
+  return new Intl.DateTimeFormat("en-US", {
     timeZone: tz,
     hour: "2-digit",
     minute: "2-digit",

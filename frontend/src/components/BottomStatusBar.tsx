@@ -31,7 +31,7 @@ export function BottomStatusBar() {
 
   useEffect(() => {
     if (tabHidden) return;
-    const upd = () => setClock(new Intl.DateTimeFormat("zh-CN", { timeZone: timezone === "local" ? undefined : timezone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()));
+    const upd = () => setClock(new Intl.DateTimeFormat("en-US", { timeZone: timezone === "local" ? undefined : timezone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()));
     upd();
     const t = window.setInterval(upd, 1000);
     return () => window.clearInterval(t);

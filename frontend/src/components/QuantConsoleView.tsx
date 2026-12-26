@@ -1361,7 +1361,7 @@ export function QuantConsoleView() {
 
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[var(--tv-text-muted)]">
                     <span>
-                      Est. <strong className="font-mono text-[var(--tv-text)]">{estimatedBacktestBars.toLocaleString("zh-CN")}</strong> bars {interval} KLine
+                      Est. <strong className="font-mono text-[var(--tv-text)]">{estimatedBacktestBars.toLocaleString("en-US")}</strong> bars {interval} KLine
                       {estimatedBacktestBars > 3500 ? " · Over 3500 bars need local sync first" : " · instant backtest ready"}
                     </span>
                     <div className="flex items-center gap-1.5">
@@ -1410,7 +1410,7 @@ export function QuantConsoleView() {
                         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[var(--tv-text-muted)]">
                           {historyStatus.coverage.slice(0, 4).map((cov) => (
                             <span key={cov.symbol} className="font-mono">
-                              {cov.symbol}: <strong className="text-[var(--tv-text)]">{cov.bar_count.toLocaleString("zh-CN")}</strong> bars
+                              {cov.symbol}: <strong className="text-[var(--tv-text)]">{cov.bar_count.toLocaleString("en-US")}</strong> bars
                               {cov.min_ts && cov.max_ts ? ` (${formatUnixTime(cov.min_ts, timezone).split(" ")[0]}~${formatUnixTime(cov.max_ts, timezone).split(" ")[0]})` : " (Unsynced)"}
                               {cov.funding_count > 0 ? ` · Rate${cov.funding_count}条` : ""}
                             </span>
@@ -1546,7 +1546,7 @@ export function QuantConsoleView() {
                     <div className="text-[11px] text-[var(--tv-text-muted)] mt-0.5">{wfRes.summary}</div>
                   </div>
                   <div className="text-[11px] font-mono text-[var(--tv-text-muted)]">
-                    Total {(wfRes.bar_count ?? 0).toLocaleString("zh-CN")} bars {wfRes.interval} · {wfRes.folds.length} Fold OOS
+                    Total {(wfRes.bar_count ?? 0).toLocaleString("en-US")} bars {wfRes.interval} · {wfRes.folds.length} Fold OOS
                   </div>
                 </div>
 
@@ -1612,7 +1612,7 @@ export function QuantConsoleView() {
                     </div>
                     {backtestRes.start_time && backtestRes.end_time && (
                       <div className="text-[11px] text-[var(--tv-text-muted)] mt-0.5">
-                        Actual backtest range:{formatUnixTime(backtestRes.start_time, timezone)} ~ {formatUnixTime(backtestRes.end_time, timezone)} · Total {(backtestRes.bar_count ?? 0).toLocaleString("zh-CN")} bars {backtestRes.interval} KLine
+                        Actual backtest range:{formatUnixTime(backtestRes.start_time, timezone)} ~ {formatUnixTime(backtestRes.end_time, timezone)} · Total {(backtestRes.bar_count ?? 0).toLocaleString("en-US")} bars {backtestRes.interval} KLine
                       </div>
                     )}
                   </div>
