@@ -50,15 +50,15 @@ const SPY_GEX_SAMPLE: GexLevelsResponse = {
     { strike: 710, call_oi: 40000, put_oi: 20000, call_gex_m: 6.1, put_gex_m: -1.9, net_gex_m: 4.2 },
     { strike: 700, call_oi: 4000, put_oi: 60000, call_gex_m: 0.3, put_gex_m: -6.5, net_gex_m: -6.2 },
   ],
-  note: "基于 SPY 近 3 个到期日估算",
+  note: "Based on SPY Last 3 expiry estimates",
 };
 
-describe("Pine-GEX 实时数据桥接与 .pine 脚本执行", () => {
+describe("Pine-GEX Live data bridge & .pine Script Exec", () => {
   beforeEach(() => {
     clearGexPineCache();
   });
 
-  it("needsOpenViewGexData / injectOpenViewGexData / fetchGexLevelsCached 正常工作", async () => {
+  it("needsOpenViewGexData / injectOpenViewGexData / fetchGexLevelsCached OK", async () => {
     expect(needsOpenViewGexData(pineSource)).toBe(true);
     expect(needsOpenViewGexData('//@version=5\nindicator("Plain")')).toBe(false);
 
@@ -84,16 +84,16 @@ describe("Pine-GEX 实时数据桥接与 .pine 脚本执行", () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
-  it("gex_option_walls.pine 在注入 SPY 实时期权链时可零报错运行并输出 3 条线与 HUD 表格", async () => {
+  it("gex_option_walls.pine Inject SPY runs with zero errors and outputs when live option chain is available 3 lines & HUD Table", async () => {
     const metas = extractPineInputs(pineSource);
     expect(metas.length).toBe(10);
     const byVar = new Map(metas.map((m) => [m.varId, m]));
-    expect(byVar.get("showCallWall")?.title).toBe("显示 Call 墙 · 阻力位");
-    expect(byVar.get("showCallWall")?.group).toBe("关键位与手动覆盖");
-    expect(byVar.get("showGammaFlip")?.title).toBe("显示 Gamma Flip · 多空分界");
-    expect(byVar.get("showGammaFlip")?.group).toBe("关键位与手动覆盖");
-    expect(byVar.get("showPutWall")?.title).toBe("显示 Put 墙 · 支撑位");
-    expect(byVar.get("showPutWall")?.group).toBe("关键位与手动覆盖");
+    expect(byVar.get("showCallWall")?.title).toBe("Show Call Wall · Resistance");
+    expect(byVar.get("showCallWall")?.group).toBe("Key levels & manual override");
+    expect(byVar.get("showGammaFlip")?.title).toBe("Show Gamma Flip · Pivot Line");
+    expect(byVar.get("showGammaFlip")?.group).toBe("Key levels & manual override");
+    expect(byVar.get("showPutWall")?.title).toBe("Show Put Wall · Support");
+    expect(byVar.get("showPutWall")?.group).toBe("Key levels & manual override");
 
     const injected = injectOpenViewGexData(pineSource, SPY_GEX_SAMPLE);
     const res = await runPineScript(injected, makeBars(), "SPY", "5m");
@@ -103,10 +103,10 @@ describe("Pine-GEX 实时数据桥接与 .pine 脚本执行", () => {
     expect(res.plots.length).toBe(3);
 
     const plotByTitle = new Map(res.plots.map((p) => [p.title, p]));
-    expect(plotByTitle.get("Call墙")?.data.at(-1)?.value).toBe(715);
+    expect(plotByTitle.get("CallWall")?.data.at(-1)?.value).toBe(715);
     expect(plotByTitle.get("G-Flip")?.data.at(-1)?.value).toBe(705.25);
-    expect(plotByTitle.get("Put墙")?.data.at(-1)?.value).toBe(700);
-    expect(plotByTitle.get("Call墙")?.lineStyle).toBe("dashed");
+    expect(plotByTitle.get("PutWall")?.data.at(-1)?.value).toBe(700);
+    expect(plotByTitle.get("CallWall")?.lineStyle).toBe("dashed");
     expect(plotByTitle.get("G-Flip")?.lineStyle).toBe("dotted");
 
     expect(res.tables.length).toBe(1);
@@ -118,7 +118,7 @@ describe("Pine-GEX 实时数据桥接与 .pine 脚本执行", () => {
     expect(flatText).toContain("700");
   });
 
-  it("gex_option_walls.pine 在 BTC-USD 无期权链数据时优雅显示提示且不报错", async () => {
+  it("gex_option_walls.pine at BTC-USD Gracefully show notice with no error when option chain is missing", async () => {
     const unsupported: GexLevelsResponse = {
       symbol: "BTC-USD",
       resolved_symbol: "BTC-USD",
@@ -135,7 +135,7 @@ describe("Pine-GEX 实时数据桥接与 .pine 脚本执行", () => {
       regime: "NEUTRAL",
       put_call_oi_ratio: null,
       strikes: [],
-      note: "仅支持美股与美股 ETF 期权链 GEX",
+      note: "US stocks only ETF Options GEX",
     };
     const injected = injectOpenViewGexData(pineSource, unsupported);
     const res = await runPineScript(injected, makeBars(), "BTC-USD", "5m");
@@ -143,27 +143,27 @@ describe("Pine-GEX 实时数据桥接与 .pine 脚本执行", () => {
     expect(res.plots.length).toBe(0);
     expect(res.tables.length).toBe(1);
     const flatText = res.tables[0].cells.flat().map((c) => c.text).join(" | ");
-    expect(flatText).toContain("无美股期权链");
-    expect(flatText).toContain("仅支持美股与美股 ETF 期权链 GEX");
+    expect(flatText).toContain("No US option chain");
+    expect(flatText).toContain("US stocks only ETF Options GEX");
   });
 
-  it("gex_option_walls.pine 在关闭自动拉取时支持纯手动输入三价位", async () => {
+  it("gex_option_walls.pine Allows manual entry of 3 price levels when auto-fetch is off", async () => {
     const res = await runPineScript(pineSource, makeBars(), "AAPL", "5m", {
       inputs: {
-        "自动拉取实时期权链 GEX": false,
-        "手动 Call 墙价格": 240,
-        "手动 G-Flip 价格": 230,
-        "手动 Put 墙价格": 220,
+        "Auto-fetch live option chain GEX": false,
+        "Manual Call Wall Price": 240,
+        "Manual G-Flip Price": 230,
+        "Manual Put Wall Price": 220,
       },
     });
 
     expect(res.plots.length).toBe(3);
     const plotByTitle = new Map(res.plots.map((p) => [p.title, p]));
-    expect(plotByTitle.get("Call墙")?.data.at(-1)?.value).toBe(240);
+    expect(plotByTitle.get("CallWall")?.data.at(-1)?.value).toBe(240);
     expect(plotByTitle.get("G-Flip")?.data.at(-1)?.value).toBe(230);
-    expect(plotByTitle.get("Put墙")?.data.at(-1)?.value).toBe(220);
+    expect(plotByTitle.get("PutWall")?.data.at(-1)?.value).toBe(220);
     expect(res.tables.length).toBe(1);
     const flatText = res.tables[0].cells.flat().map((c) => c.text).join(" | ");
-    expect(flatText).toContain("手动价位覆盖");
+    expect(flatText).toContain("Manual override");
   });
 });

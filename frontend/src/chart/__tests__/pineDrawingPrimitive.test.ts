@@ -7,7 +7,7 @@ describe("computeLabelDrawRect", () => {
   const bw = 120;
   const bh = 36;
 
-  it("离开可视画布的历史信号气泡不再钳位到左侧或边缘，直接跳过绘制", () => {
+  it("Historical signal bubbles outside the visible canvas are skipped instead of clamped to the left edge", () => {
     expect(
       computeLabelDrawRect({ x: -1200, y: 260, style: "style_label_down" }, bw, bh, width, height)
     ).toBeNull();
@@ -19,7 +19,7 @@ describe("computeLabelDrawRect", () => {
     ).toBeNull();
   });
 
-  it("可视区内的信号气泡保留真实锚点坐标", () => {
+  it("Visible signal bubbles keep their true anchor coordinates", () => {
     const up = computeLabelDrawRect(
       { x: 420, y: 200, style: "style_label_up" },
       bw,
@@ -39,7 +39,7 @@ describe("computeLabelDrawRect", () => {
     expect(down).toEqual({ bx: 420 - bw / 2, by: 200 - bh - 6 });
   });
 
-  it("靠近右侧边缘的浮动 HUD 保留画布内贴边保护", () => {
+  it("floating near right edge HUD Keep canvas edge clamping", () => {
     const hud = computeLabelDrawRect(
       { x: 1180, y: 120, style: "style_label_left" },
       bw,

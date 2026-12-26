@@ -17,21 +17,21 @@ const fmtNum = (val: number | null | undefined, digits = 2): string =>
   typeof val === "number" && Number.isFinite(val) ? Number(val.toFixed(digits)).toString() : "na";
 
 /**
- * 判断 Pine 脚本是否声明了 OpenView 实时 GEX 期权链数据注入。
+ * Check Pine Whether script declared OpenView Live GEX option chain injection.
  */
 export function needsOpenViewGexData(code: string): boolean {
   return /\/\/\s*@openview-data\s+gex\b/i.test(code) || code.includes(GEX_BEGIN_MARKER);
 }
 
 /**
- * 清空 Pine-GEX 桥接内存缓存（用于测试或切换数据源后强制刷新）。
+ * Clear Pine-GEX Bridge memory cache (used for forced refresh in tests or after switching data sources).
  */
 export function clearGexPineCache(): void {
   gexBridgeCache.clear();
 }
 
 /**
- * 按标的缓存拉取 GEX 期权链数据，防止高频实时推送静默重跑脚本时重复打后端。
+ * Cache fetch per symbol GEX option chain data to prevent repeated backend calls during silent high-frequency script recalculations.
  */
 export async function fetchGexLevelsCached(
   symbol: string,
@@ -54,7 +54,7 @@ export async function fetchGexLevelsCached(
 }
 
 /**
- * 将后端实时 GEX 数据以标准 Pine v5 字面量注入脚本的 `@openview:gex-begin`..`end` 区块。
+ * Backend live GEX Data in standard Pine v5 literal injected into script `@openview:gex-begin`..`end` blocks.
  */
 export function injectOpenViewGexData(code: string, gex: GexLevelsResponse | null): string {
   const startIdx = code.indexOf(GEX_BEGIN_MARKER);
@@ -64,8 +64,8 @@ export function injectOpenViewGexData(code: string, gex: GexLevelsResponse | nul
   const supported = Boolean(gex?.supported);
   const topStrikes = supported && gex ? gex.strikes.slice(0, MAX_BRIDGE_STRIKES) : [];
   const note = gex
-    ? gex.note || (supported ? `${gex.resolved_symbol} 期权链` : `${gex.symbol} 暂不支持美股期权链 GEX`)
-    : "暂未获取到实时 GEX 期权链（可在参数中切换手动模式）";
+    ? gex.note || (supported ? `${gex.resolved_symbol} Options` : `${gex.symbol} US options chain not supported yet GEX`)
+    : "No live data yet for GEX option chain (switch to manual mode in settings)";
 
   const lines: string[] = [
     GEX_BEGIN_MARKER,

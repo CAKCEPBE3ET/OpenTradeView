@@ -88,7 +88,7 @@ const ASM_OPTIONS = [
 ];
 
 describe("pineInputI18n", () => {
-  it("将 ASM Pro 全部 9 个分组、50 个参数与 13 个选项翻译为通俗中文", () => {
+  it("will ASM Pro All 9 groups,50 params & 13 options in plain language", () => {
     expect(localizePineScriptTitle("Apex Signal Matrix Pro")).toMatch(/[\u4e00-\u9fa5]/);
 
     for (const grp of ASM_GROUPS) {
@@ -114,13 +114,13 @@ describe("pineInputI18n", () => {
     }
   });
 
-  it("支持按 varId 回退翻译，未收录的自定义参数保持原样", () => {
+  it("Sort by varId fallback translation; unknown custom parameters remain as-is", () => {
     const byVarId = localizePineInput({
       title: "Custom Alias",
       name: "Custom Alias",
       varId: "inputResetPlanOnExit",
     });
-    expect(byVarId.label).toContain("清除旧交易线");
+    expect(byVarId.label).toContain("Clear old trade lines");
 
     const unknown = localizePineInput({
       title: "Custom Period",

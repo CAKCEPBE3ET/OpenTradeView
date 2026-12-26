@@ -105,7 +105,7 @@ export function openReplayPosition(
 }
 
 /**
- * 在回放步进到新 K 线时检查是否触及止损或止盈（保守原则：优先 SL，跳空穿仓按开盘价真实成交）。
+ * On replay step to new K bar checks if stop loss or take profit was hit (conservative: prioritize SL，gap-through fills realistically at open price).
  */
 export function evaluateBarStopTake(account: ReplayAccountState, bar: Bar): ReplayAccountState {
   const pos = account.position;

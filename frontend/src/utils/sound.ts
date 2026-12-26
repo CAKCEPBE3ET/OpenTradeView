@@ -1,5 +1,5 @@
 /**
- * 使用浏览器原生 Web Audio API 播放清脆双音告警提示音，无需外部音频文件。
+ * Use native browser Web Audio API Plays a crisp dual-tone alert sound without external audio files.
  */
 export function playAlertSound(): void {
   try {
@@ -31,6 +31,6 @@ export function playAlertSound(): void {
       ctx.close().catch(() => undefined);
     }, 600);
   } catch {
-    // 浏览器未获得自动播放交互授权时静默忽略
+    // Silently ignore if browser blocks audio autoplay
   }
 }

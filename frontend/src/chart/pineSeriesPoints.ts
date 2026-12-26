@@ -3,11 +3,11 @@ import type { Time } from "lightweight-charts";
 export const PINE_LINE_BREAK_COLOR = "rgba(0, 0, 0, 0)";
 
 /**
- * 将 Pine plot 序列点转换为 Lightweight Charts 系列点。
+ * will Pine plot series points to Lightweight Charts series points.
  *
- * Lightweight Charts v5 的 LineSeries `walkLine` 会跳过 `{ time }` 空白点并直连相邻有效点，
- * 每段 `items[i-1] -> items[i]` 使用 `items[i-1].color` 绘制；因此对于 `linebr`，
- * 在紧邻 `null` 间隙前的最后一个有效点上设置透明色，防止跨 `na` 区间拉出杂乱横线。
+ * Lightweight Charts v5 的 LineSeries `walkLine` skips `{ time }` blank points and connect adjacent valid points,
+ * Per seg `items[i-1] -> items[i]` Use `items[i-1].color` drawn; therefore for `linebr`，
+ * Adjacent `null` Set transparent color on the last valid point before a gap to avoid drawing across `na` across gaps with messy lines.
  */
 export function toPineSeriesPoints(
   style: string | undefined,

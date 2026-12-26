@@ -55,7 +55,7 @@ export function isVolumeUnavailable(
 export function formatBarVolume(
   bar: { volume: number; session?: string | null } | null | undefined
 ): string {
-  return isVolumeUnavailable(bar) ? "无数据" : formatVolume(bar?.volume);
+  return isVolumeUnavailable(bar) ? "No Data" : formatVolume(bar?.volume);
 }
 
 export function formatVolume(vol: number | null | undefined): string {
@@ -83,7 +83,7 @@ const INTERVAL_SECONDS: Record<string, number> = {
 };
 
 /**
- * 计算当前时间距离本根 K 线周期收盘还剩的倒计时字符串（如 02:41 或 01:15:08）。
+ * Calculate time remaining in current K bar close countdown string (e.g. 02:41 or 01:15:08）。
  */
 export function computeBarCountdown(interval: string, nowMs = Date.now()): string | null {
   const stepSec = INTERVAL_SECONDS[interval];
